@@ -1,0 +1,34 @@
+Air Quality and Pollution Level Monitoring Network – Prediction and Prevention
+
+
+#define gasSensorPin 34
+
+int gasValue = 0;
+
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+  Serial.println("Air Quality Monitoring System Started");
+}
+
+void loop() {
+
+  gasValue = analogRead(gasSensorPin);
+
+  Serial.print("Gas Sensor Value: ");
+  Serial.println(gasValue);
+
+  if(gasValue < 1000){
+    Serial.println("Air Quality: GOOD");
+  }
+  else if(gasValue < 2000){
+    Serial.println("Air Quality: MODERATE");
+  }
+  else{
+    Serial.println("Air Quality: POOR");
+  }
+
+  Serial.println("------------------------");
+
+  delay(2000);
+}
